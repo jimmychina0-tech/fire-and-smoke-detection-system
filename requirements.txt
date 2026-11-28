@@ -7,3 +7,4 @@ streamlit
 ultralytics
 opencv-python-headless
 pillow
+Python 3.15.2
