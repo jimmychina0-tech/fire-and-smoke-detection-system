@@ -1,10 +1,7 @@
-ultralytics==8.2.56
-gradio==3.1.4
-httpx==0.21.1
-httpcore==0.14.7
-pyaudioop
-streamlit
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
 ultralytics
+streamlit
 opencv-python-headless
 pillow
-Python 3.15.2
