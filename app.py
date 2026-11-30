@@ -82,14 +82,14 @@ DEFAULT_SETTINGS: dict[str, Any] = {
 THESIS_TABLE9 = [
     # source, model, images, micro_f1, macro_f1, map50, map50_95, precision, recall
     ("D-Fire", "yolov8n", 4244, 0.7246, 0.7304, 0.7525, 0.4093, None, None),
-    ("D-Fire", "yolov8s", 4244, 0.7484, None, 0.7812, 0.4284, None, None),
-    ("D-Fire", "yolo11n", 4244, 0.7237, None, 0.7578, 0.4166, None, None),
+    ("D-Fire", "yolov8s", 4244, 0.7484, 0.7544, 0.7812, 0.4284, None, None),
+    ("D-Fire", "yolo11n", 4244, 0.7237, 0.7296, 0.7578, 0.4166, None, None),
     ("FireAndSmoke", "yolov8n", 1577, 0.5973, 0.5956, 0.5847, 0.2615, None, None),
-    ("FireAndSmoke", "yolov8s", 1577, 0.5916, None, 0.5778, 0.2608, None, None),
-    ("FireAndSmoke", "yolo11n", 1577, 0.6074, None, 0.5923, 0.2692, None, None),
+    ("FireAndSmoke", "yolov8s", 1577, 0.5916, 0.5906, 0.5778, 0.2608, None, None),
+    ("FireAndSmoke", "yolo11n", 1577, 0.6074, 0.6054, 0.5923, 0.2692, None, None),
     ("Home Fire", "yolov8n", 1285, 0.4104, 0.4057, 0.3468, 0.1557, None, None),
-    ("Home Fire", "yolov8s", 1285, 0.4652, None, 0.3912, 0.1826, None, None),
-    ("Home Fire", "yolo11n", 1285, 0.4269, None, 0.3649, 0.1673, None, None),
+    ("Home Fire", "yolov8s", 1285, 0.4652, 0.4591, 0.3912, 0.1826, None, None),
+    ("Home Fire", "yolo11n", 1285, 0.4269, 0.4224, 0.3649, 0.1673, None, None),
     ("Both external sources", "yolov8n", 2862, 0.5487, 0.5458, 0.5077, 0.2265, 0.6192, 0.4926),
     ("Both external sources", "yolov8s", 2862, 0.5582, 0.5558, 0.5178, 0.2349, 0.6078, 0.5162),
     ("Both external sources", "yolo11n", 2862, 0.5592, 0.5565, 0.5195, 0.2362, 0.6481, 0.4918),
@@ -1035,12 +1035,24 @@ CSS = """
         --teal:#4fb8c4; --coral:#f26b5b; --brand:#ef5a3c; --ok:#3ecf8e; }
 html, body, .stApp, [class*="css"] { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
 .stApp { background: var(--bg); color: var(--ink); }
-#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] { display:none !important; }
-header[data-testid="stHeader"] { background: transparent; height: 0; }
+#MainMenu, footer, [data-testid="stDecoration"], [data-testid="stStatusWidget"],
+[data-testid="stToolbarActions"], [data-testid="stAppDeployButton"], [data-testid="stMainMenu"] { display:none !important; }
+/* keep Streamlit's header (it holds the "open sidebar" button) but make it invisible and click-through */
+header[data-testid="stHeader"] { background: transparent !important; pointer-events: none; }
+header[data-testid="stHeader"] button, header[data-testid="stHeader"] a { pointer-events: auto; }
+/* the "open sidebar" button, whatever its name in this Streamlit version, is always visible */
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] {
+        display:flex !important; visibility:visible !important; opacity:1 !important; z-index: 1000; }
+[data-testid="stExpandSidebarButton"] button, [data-testid="stSidebarCollapsedControl"] button, [data-testid="collapsedControl"] button,
+button[data-testid="stExpandSidebarButton"] { background:#141c26 !important; border:1px solid #2f3b4a !important; color:#e6edf3 !important;
+        border-radius:8px; }
+/* the sidebar cannot be collapsed by accident */
+[data-testid="stSidebarCollapseButton"] { display:none !important; }
 .block-container { padding-top: 1.1rem; padding-left: 2.2rem; padding-right: 2.2rem; max-width: 1500px; }
 
 /* ---------------- sidebar */
-section[data-testid="stSidebar"] { background:#0d131a; border-right:1px solid var(--line); min-width:270px !important; max-width:270px !important; }
+section[data-testid="stSidebar"] { background:#0d131a; border-right:1px solid var(--line); }
+section[data-testid="stSidebar"][aria-expanded="true"] { min-width:270px !important; max-width:270px !important; }
 section[data-testid="stSidebar"] > div { padding-top: 10px; }
 .brand { display:flex; gap:12px; align-items:center; margin: 8px 4px 34px; }
 .brand .logo { width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#ff7b52,#e5432d);
