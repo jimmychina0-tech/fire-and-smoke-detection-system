@@ -1,3 +1,9 @@
-ultralytics
-gradio
-opencv-python-headless
+# Works locally (Windows, Python 3.10-3.12) and on Streamlit Community Cloud (Linux, Python 3.11)
+streamlit>=1.50
+ultralytics>=8.3.0          # YOLOv8 / YOLO11 / RT-DETR (installs PyTorch)
+opencv-python-headless>=4.8,!=4.13.0.90
+numpy>=1.24
+pandas
+pillow
+altair>=5
+imageio-ffmpeg              # makes annotated videos playable in the browser (H.264)
